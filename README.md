@@ -1,83 +1,79 @@
-# SRXMDL – SiriusXM Monitor & Downloader
+# SRXMDL – SiriusXM Monitor
 
-![SRXDL App](https://raw.githubusercontent.com/ZynthZWorkZ/SRXMDL/refs/heads/main/Githubimages/main.png)
+![SRXMDL](https://raw.githubusercontent.com/ZynthZWorkZ/SRXMDL/refs/heads/main/Githubimages/main.png)
 
- Application to Download Podcast & Music Content From Sirius XM 📻
+A Windows app for capturing podcasts, music, artist stations, and live channels from SiriusXM.
 
+The player is the real SiriusXM website, embedded in the window. Sign in there the same way you would in a browser. An older login button is still in the app as a backup and will be removed later. You can ignore it.
 
 ## Prerequisites
-- Active SiriusXM subscription 📻
-- .NET 10 SDK (for build/run) 🟪
-- [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) (usually preinstalled on Windows 10/11) 🌐
-- ffmpeg (for playback, downloads & conversions) ♻
-- yt-dlp (For Podcast downloads & Video Downloads) ⬇
-- pycryptodomex (optional but yt-dlp will download AES protected m3u8's faster if installed) ⚠
 
+- An active SiriusXM subscription
+- [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) (already installed on most Windows 10 and 11 PCs)
+- [ffmpeg](https://ffmpeg.org/download.html) for playback, recording, and conversion
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp) for podcast and video downloads
+- [pycryptodomex](https://pypi.org/project/pycryptodomex/) (optional). yt-dlp downloads AES-protected `.m3u8` streams faster when this is installed:
 
-## Installation
+```bash
+python -m pip install pycryptodomex
+```
 
-### 1. Install .NET 10 SDK
-Download and install the .NET SDK for Windows:
-- [Download .NET SDK for Windows](https://dotnet.microsoft.com/download)
+Building from source also needs the [.NET 10 SDK](https://dotnet.microsoft.com/download). The downloadable release does not.
 
-Verify installation:
+## Download the app
+
+Install ffmpeg and yt-dlp, then download the latest release and run it. WebView2 is only needed if the player does not open.
+
+## Build from source
+
+### 1. Install the .NET 10 SDK
+
+Download the [.NET SDK for Windows](https://dotnet.microsoft.com/download), then confirm it is on your PATH:
+
 ```bash
 dotnet --version
 ```
 
-### 1b. Install WebView2 Runtime (if needed)
-Most Windows 10/11 systems already have this. If the embedded player fails to load:
-- [Download WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)
+### 2. Install the WebView2 Runtime
 
-### 2. Install yt-dlp
-Download and install yt-dlp for Windows:
-- **Option 1**: Download the `.exe` file from [yt-dlp Releases](https://github.com/yt-dlp/yt-dlp) and place it in your PATH
-- **Option 2**: Install via pip:
-  ```bash
-  pip install yt-dlp
-  ```
+Skip this if the player already loads. Otherwise install the [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
 
-### 3. Install pycryptodomex (Optional but Recommended)
-For faster AES-protected m3u8 downloads:
+### 3. Install yt-dlp
+
+- Download `yt-dlp.exe` from the [yt-dlp releases](https://github.com/yt-dlp/yt-dlp/releases) and place it on your PATH, or
+- Install it with pip:
+
 ```bash
-pip install pycryptodomex
+pip install yt-dlp
 ```
 
 ### 4. Install ffmpeg
-Install ffmpeg for Windows:
-- **Option 1**: Download from [ffmpeg.org](https://ffmpeg.org/download.html)
-- **Option 2**: Use Windows Package Manager:
-  ```bash
-  winget install ffmpeg
-  ```
 
-## Quick Start
-After installing all prerequisites:
+- Download a Windows build from [ffmpeg.org](https://ffmpeg.org/download.html), or
+- Install it with winget:
+
+```bash
+winget install ffmpeg
+```
+
+### 5. Run it
+
 ```bash
 dotnet run
 ```
 
-## Build
+To compile without launching:
+
 ```bash
 dotnet build
-``` 
-## Or Just Download Latest after installing ffmpeg and yt-dlp ! 🔥
-
-
-
+```
 
 ## Usage
-1. Launch the app — one wide window opens with the **SiriusXM Player** embedded on the left half and your capture panel on the right half. Sign in directly in the player, or save credentials via the login button for optional auto sign-in.
-2. Click **Start Monitoring** to begin recording captured streams to the list (network capture itself is always attached in the background, so nothing is missed while you're signing in or already playing).
-3. Switch between the **Stream Activity** and **Artists** tabs on the right half. Streams support copy, download, play, and metadata actions.
-4. Visit artist pages in the player to populate the **Artists** tab.
-5. Use the download window for quality/format options; ffmpeg and yt-dlp handle conversions.
 
+1. Open the app and sign in inside the player on the left.
+2. Click **Start Monitoring**. From there, playback is captured into the list on the right: artist stations, podcasts, and live channels.
+3. Each captured stream has its own actions. If a row is missing the title or artist you see in the player, use **Apply Now Playing metadata** (the 🎶 button) on that row.
+4. Open the **LIVE** tab while a live channel is playing. It shows what already played and what is coming up, so you have a history for that channel.
+5. Open the **Local** tab to start the proxy, change the port, open the web player, and copy the stream URL. A captured live channel can be played from that local page. The page layout is still being cleaned up.
 
-
-Currently Working & Improving on :
-
-🛠Better Metadata Captures 
-🛠Full Channel Track list coming soon  
-🛠Mac OS Version 
-🛠CLI commands
+Once you are signed in, that is the whole loop. If something breaks, [open an issue](https://github.com/ZynthZWorkZ/SRXMDL/issues) and include what you were playing. Please keep supporting SiriusXM with your subscription.
